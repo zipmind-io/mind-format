@@ -1,0 +1,10 @@
+// .mind format v3 — https://zipmind.io
+1.    "Product Launch Checklist"#{"id":"root0001"}#
+1.1   "Release Readiness"#{"id":"prep0001","tags":[{"name":"P0","color":"#ef4444"}]}#
+1.1.1 "Verify end-to-end build and smoke tests"#{"id":"prep0002","note":"Re-run clean install check on macOS and Windows before tagging"}#
+1.1.2 "Publish format specification"#{"id":"prep0003","hyperlinks":[{"name":"Specification","url":"https://zipmind.io"}]}#
+1.2   "Developer Ecosystem"#{"id":"docs0001","expand":false}#
+1.2.1 "Ship companion Agent Skill and validator"#{"id":"docs0002"}#
+1.2.2 "Provide runnable Electron reference app"#{"id":"docs0003"}#
+1.3   "Announcement Window\nTuesday 09:00 UTC → Community Q&A"#{"id":"ship0001"}#
+${"formatVersion":3,"id":"4f8a2c10-9b3e-4d71-8a65-0c1e2f3a4b5c"}$

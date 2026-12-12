@@ -1,0 +1,505 @@
+{
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "string",
+      "description": "节点文本，\\n 表示换行"
+    },
+    "expand": {
+      "type": "boolean",
+      "description": "是否展开子树"
+    },
+    "customStyle": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "任意 CSS 键值对，如 {\"color\":\"#e33\",\"font-weight\":\"bold\",\"font-size\":\"18px\"}；删键＝未设置"
+    },
+    "customSettings": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "type": "string",
+          "enum": [
+            "capsule",
+            "rounded",
+            "square",
+            "circle",
+            "ellipse",
+            "line",
+            "diamond",
+            "parallelogram"
+          ],
+          "description": "节点外形；未设置＝rounded 圆角矩形，line＝只画底边的横线"
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "logicalStructure",
+            "mindMap",
+            "logicalStructureDown",
+            "tree",
+            "treeOptimized",
+            "timeline",
+            "timelineWrap",
+            "treeTable"
+          ],
+          "description": "子树布局（覆盖画布默认；合法性由父生效布局约束，非法残留值渲染忽略）"
+        },
+        "branch": {
+          "type": "object",
+          "properties": {
+            "line": {
+              "type": "string",
+              "enum": [
+                "curve",
+                "straight",
+                "polyline"
+              ],
+              "description": "连线样式：圆弧 / 直线 / 折线；未设置＝跟随布局默认"
+            },
+            "color": {
+              "type": "string",
+              "description": "'rainbow'（按所属一级分支取彩虹色）或 hex 颜色；未设置＝跟随画布"
+            },
+            "width": {
+              "type": "number",
+              "description": "分支粗细 px；未设置＝一级 2、更深 1.6"
+            },
+            "taper": {
+              "type": "boolean",
+              "description": "渐细线条（父端粗、子端细）"
+            },
+            "numbering": {
+              "type": "boolean",
+              "description": "分支编号：给直接子节点加序号前缀，不继承给更深层"
+            },
+            "numberFormat": {
+              "type": "string",
+              "description": "编号格式：'1.' | '1)' | '(1)' | '①' | '一、'；未设置＝'1.'"
+            }
+          },
+          "description": "分支样式：line/color/width/taper 作用于本节点到子节点的连线，并逐字段继承给整棵子树（子孙可覆盖）",
+          "additionalProperties": false
+        }
+      },
+      "description": "非 CSS 样式项",
+      "additionalProperties": false
+    },
+    "customWidth": {
+      "description": "拖拽自定义宽度 px",
+      "type": "number"
+    },
+    "minimize": {
+      "type": "boolean",
+      "description": "最小化为 3 个圆点"
+    },
+    "pinned": {
+      "type": "boolean",
+      "description": "固定"
+    },
+    "hide": {
+      "type": "boolean",
+      "description": "隐藏自身及整棵子树"
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "description": "图片 URL 或 Base64"
+        },
+        "position": {
+          "default": "top",
+          "type": "string",
+          "enum": [
+            "top",
+            "bottom",
+            "left",
+            "right"
+          ],
+          "description": "图片相对文本的方位"
+        },
+        "customWidth": {
+          "type": "number"
+        },
+        "customHeight": {
+          "type": "number"
+        }
+      },
+      "description": "节点图片",
+      "additionalProperties": false
+    },
+    "markers": {
+      "type": "object",
+      "properties": {
+        "priority": {
+          "type": "number",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "description": "优先级 0-9，数字越小越高；未设置＝无"
+        },
+        "progress": {
+          "type": "number",
+          "enum": [
+            0,
+            12.5,
+            25,
+            37.5,
+            50,
+            62.5,
+            75,
+            87.5,
+            100
+          ],
+          "description": "进度百分比，只能是 0、12.5、25、37.5、50、62.5、75、87.5、100；未设置＝无"
+        },
+        "mark": {
+          "type": "string",
+          "enum": [
+            "flag",
+            "star",
+            "check",
+            "warning",
+            "clock",
+            "heart",
+            "new"
+          ],
+          "description": "图标：flag 旗帜、star 星标、check 完成、warning 警告、clock 时间、heart 心标、new 新增；未设置＝无"
+        },
+        "temperament": {
+          "type": "string",
+          "enum": [
+            "sparkle",
+            "flame",
+            "bolt",
+            "heart",
+            "crown",
+            "gem"
+          ],
+          "description": "气质：sparkle 灵感、flame 热门、bolt 活力、heart 喜爱、crown 尊贵、gem 珍贵；未设置＝无"
+        },
+        "star": {
+          "type": "string",
+          "enum": [
+            "gold",
+            "orange",
+            "red",
+            "pink",
+            "blue",
+            "purple"
+          ],
+          "description": "星星：gold 金、orange 橙、red 红、pink 粉、blue 蓝、purple 紫；未设置＝无"
+        },
+        "symbol": {
+          "type": "string",
+          "enum": [
+            "check",
+            "cross",
+            "plus",
+            "minus",
+            "question",
+            "exclamation",
+            "info",
+            "lock"
+          ],
+          "description": "符号：check 对、cross 错、plus 加、minus 减、question 疑问、exclamation 重点、info 信息、lock 锁定；未设置＝无"
+        },
+        "emoji": {
+          "type": "string",
+          "enum": [
+            "happy",
+            "calm",
+            "sad",
+            "love",
+            "cool",
+            "surprised"
+          ],
+          "description": "表情：happy 开心、calm 平静、sad 难过、love 喜爱、cool 酷、surprised 惊讶；未设置＝无"
+        },
+        "arrow": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left",
+            "up",
+            "down",
+            "trendUp",
+            "loop"
+          ],
+          "description": "箭头：right 向右、left 向左、up 向上、down 向下、trendUp 上升、loop 循环；未设置＝无"
+        }
+      },
+      "description": "装饰图标。每组至多一个，只能取该组列出的值；未列出的键不允许",
+      "additionalProperties": false
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "color"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "description": "标签数组 [{\"name\":\"标签\",\"color\":\"#hex\"}]"
+    },
+    "annotations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "评论唯一 id"
+          },
+          "text": {
+            "default": "",
+            "type": "string",
+            "description": "评论文本，\\n 表示换行"
+          },
+          "x": {
+            "default": 30,
+            "type": "number",
+            "description": "相对父节点左上角的偏移 x（px）"
+          },
+          "y": {
+            "default": -56,
+            "type": "number",
+            "description": "相对父节点左上角的偏移 y（px）"
+          },
+          "width": {
+            "type": "number",
+            "description": "评论宽度 px；未设置＝按内容自适应"
+          },
+          "variant": {
+            "type": "string",
+            "enum": [
+              "card",
+              "plain",
+              "badge"
+            ],
+            "description": "形态：card 便签卡片（默认）、plain 纯字批注、badge 步骤圆标（如 1/2/3）"
+          },
+          "color": {
+            "type": "string",
+            "description": "配色键（amber/blue/green/rose/purple/slate）或 #hex 自定义色；未设置＝amber"
+          },
+          "background": {
+            "type": "string",
+            "description": "背景：none 透明无底、white 纯白卡片、#hex 自定义背景；未设置＝跟随配色"
+          },
+          "border": {
+            "type": "string",
+            "enum": [
+              "solid",
+              "dashed",
+              "none"
+            ],
+            "description": "边框：solid 实线、dashed 虚线、none 无边框；未设置＝跟随形态默认"
+          },
+          "showLine": {
+            "type": "boolean",
+            "description": "是否显示指向父节点的引导连线；未设置＝card/plain 显示、badge 隐藏"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "description": "评论"
+    },
+    "note": {
+      "type": "string",
+      "description": "备注长文本"
+    },
+    "notePinned": {
+      "type": "boolean",
+      "description": "备注固定展开在节点下方；未设置＝固定展开，false＝折叠为角标"
+    },
+    "table": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "cells": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "description": "单元格文本二维数组 cells[row][col]，至少 1 行 1 列；\\n 表示格内换行"
+            },
+            "colWidths": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "每列宽度 px（可省略；省略或长度不足时自动沿用原列宽或补默认 96）"
+            },
+            "rowHeights": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "每行高度 px（可省略；省略或长度不足时自动沿用原行高或补默认 32）"
+            },
+            "headerRow": {
+              "type": "boolean",
+              "description": "首行是否作表头样式（可省略；改表时省略沿用原值，新表默认 false）"
+            },
+            "merges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "row": {
+                    "type": "number",
+                    "description": "合并区起始行索引（从 0 开始）"
+                  },
+                  "col": {
+                    "type": "number",
+                    "description": "合并区起始列索引（从 0 开始）"
+                  },
+                  "rowSpan": {
+                    "type": "number",
+                    "description": "纵向跨越行数（至少 1）"
+                  },
+                  "colSpan": {
+                    "type": "number",
+                    "description": "横向跨越列数（至少 1）"
+                  }
+                },
+                "required": [
+                  "row",
+                  "col",
+                  "rowSpan",
+                  "colSpan"
+                ],
+                "additionalProperties": false
+              },
+              "description": "合并单元格数组（可省略，默认无合并；被覆盖格在 cells 中保留空串 \"\"）"
+            }
+          },
+          "required": [
+            "cells"
+          ],
+          "description": "节点内表格终值（只写 cells 即可，其余字段可省略）；传 null 表示删除表格（仅 update 生效）",
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "hyperlinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "显示名称（可省略）"
+          },
+          "url": {
+            "type": "string",
+            "description": "链接 URL"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false
+      },
+      "description": "超链接数组 [{\"name\":\"名称\",\"url\":\"https://...\"}]；name 可省略，空数组 []＝清空"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "本地文件相对当前 .mind 所在目录的相对路径（使用 / 分隔，如 docs/spec.md 或 ../assets/demo.png；跨盘符可用绝对路径），或云端附件引用 oss://zipmind-userstatic/<用户id>/<附件id>/<文件名>"
+          },
+          "preview": {
+            "type": "boolean",
+            "description": "固定到主题显示为卡片（能预览的带内容，其余只有标题条）；未设置＝普通关联文件"
+          },
+          "sameRow": {
+            "type": "boolean",
+            "description": "与前一张固定卡片并排在同一行；未设置＝另起一行"
+          },
+          "customWidth": {
+            "type": "number",
+            "description": "预览卡片宽度 px；未设置＝默认尺寸"
+          },
+          "customHeight": {
+            "type": "number",
+            "description": "预览卡片高度 px；未设置＝默认尺寸"
+          },
+          "htmlViewport": {
+            "type": "string",
+            "enum": [
+              "desktop",
+              "tablet",
+              "mobile"
+            ],
+            "description": "HTML 预览模拟屏幕：desktop(1440px)/tablet(768px)/mobile(390px)；未设置＝desktop"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      },
+      "description": "关联文件。桌面版和 VSCode 存相对当前 .mind 目录的路径；网页版称附件，存云端引用"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "update",
+        "delete",
+        "add"
+      ],
+      "description": "update＝改本节点属性（只列期望终值，未列字段不变）；delete＝删本节点及整棵子树；add＝本行是新增节点"
+    }
+  },
+  "required": [
+    "type"
+  ],
+  "additionalProperties": false
+}
